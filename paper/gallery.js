@@ -12,7 +12,7 @@ async function start() {
     import('three/addons/loaders/GLTFLoader.js'), import('three/addons/loaders/DRACOLoader.js')]);
   const D = await (await fetch('data.json')).json();
   const G = D.gallery;
-  const st = { s: 0, m: G[0].methods[0].key, mode: '3d', cmp: 'gt', view: 0, split: 0.5 };
+  const st = { s: 0, m: G[0].methods[0].key, mode: 'img', cmp: 'gt', view: 0, split: 0.5 };
   const viewer = $('#viewer'), status = $('#v-status');
   const single = () => st.cmp === st.m;   // both sides the same method: full width, no split line / knob (user 2026-11-24)
 
