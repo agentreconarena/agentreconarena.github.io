@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Submit · AgentReconArena</title>
+<meta name="description" content="Download the AgentReconArena data and submit reconstructed scenes for evaluation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../paper/style.css?v=20261209b">
+<link rel="icon" type="image/svg+xml" href="../paper/wordmark/favicon_final_v8d.svg">
+<style>
+.sub-doc { max-width: 860px; margin: 32px auto 0; line-height: 1.6; }
+.sub-doc h2 { margin: 4px 0 12px; } .sub-doc h3 { margin: 26px 0 8px; font-size: 1.08em; } .sub-doc h4 { margin: 18px 0 6px; font-size: 1em; }
+.sub-doc ul { padding-left: 1.3em; } .sub-doc li { margin: 4px 0; }
+.sub-pre { font: 12.5px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--tint); padding: 12px 14px; border-radius: 6px; overflow-x: auto; white-space: pre; }
+.sub-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
+.draft-tag { display: inline-block; font-size: 12px; font-weight: 700; color: #b5432f; border: 1px solid #b5432f; border-radius: 10px; padding: 1px 10px; margin: 0; }
+</style>
+</head>
+<body>
+
+<!-- Submit page (user 2026-12-09), served as /submit/; styles from ../paper/. Submission guide v1 fixed 2026-12-09; buttons: Download data (HF dataset, href to be set) and Submit (coming soon). The coming-soon-only version is submit_soon.html -->
+<div class="topnav">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../paper/wordmark/favicon_final_v8d.svg" alt="" width="24" height="24"><span>AgentReconArena</span></a>
+    <nav aria-label="Site">
+      <span class="tn soon" title="Coming soon" aria-disabled="true">Arena<small>soon</small></span>
+      <a class="tn" href="../paper/">Paper</a>
+      <a class="tn on" href="./" aria-current="page">Submit</a>
+    </nav>
+  </div>
+</div>
+<main class="wrap">
+  <div class="sub-head">
+    <h1>Submit</h1>
+    <div class="sub-btns">
+      <a class="btn" id="dl-data" href="https://huggingface.co/datasets/lihcxr/AgentReconArena" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><ellipse cx="8" cy="3.5" rx="6" ry="2.5"/><path d="M2 4v8c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V4c0 1.4-2.7 2.5-6 2.5S2 5.4 2 4z"/></svg>Download data</a>
+      <a class="btn soon" aria-disabled="true" title="Coming soon"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1l4.5 4.5-1.4 1.4L9 4.8V11H7V4.8L4.9 6.9 3.5 5.5z"/><path d="M2 10h2v3h8v-3h2v5H2z"/></svg>Submit (coming soon)</a>
+    </div>
+  </div>
+  <div class="card pad sub-doc">
+    <h2>Submission guide</h2>
+
+    <h3>1. Data</h3>
+    <p>One folder per test scene, <code>scene_XX/</code>:</p>
+    <ul>
+      <li><code>images/</code>: input photos, fisheye, 7008&times;4672.</li>
+      <li><code>cameras.json</code>: per photo <code>OPENCV_FISHEYE</code> intrinsics (<code>fx, fy, cx, cy, k1&ndash;k4</code>) and pose (world-to-camera <code>R</code>, <code>t</code>, OpenCV axes). World frame: metres, <code>+z</code> up.</li>
+    </ul>
+    <p><code>make_workspace.py SCENE_DIR OUT_DIR [--undistort] [--fov-y DEG] [--aspect R] [--width W] [--format jpg|png]</code> writes a working directory with the photos, <code>cameras.json</code> and <code>start.blend</code> (one camera per photo, the photo as its background).</p>
+    <ul>
+      <li><code>--undistort</code>: convert to pinhole images and intrinsics.</li>
+      <li><code>--fov-y</code>: vertical field of view of the pinhole image. Default: the largest the fisheye image covers (86&ndash;104&deg;, depending on the scene).</li>
+      <li><code>--aspect</code>: width / height of the pinhole image, square pixels. Default: 1.5.</li>
+      <li><code>--width</code>: output width in pixels. Default: 1752 (ScanNet++ resolution, 1752&times;1168 at the default aspect ratio). Height = width / aspect.</li>
+    </ul>
+
+    <h3>2. Submission</h3>
+    <p>We accept submissions in the following format. The scene file is <code>scene.blend</code> (preferred) or <code>scene.glb</code>.</p>
+<pre class="sub-pre">submission.zip
+├── scene_01/
+│   ├── scene.blend      (or scene.glb)
+│   ├── assets/ ...      (optional, files used by scene.blend)
+│   ├── log.jsonl
+│   └── blobs/ ...       (images in log.jsonl)
+└── scene_02/ ...</pre>
+
+    <h3>3. Scene file</h3>
+    <ul>
+      <li><code>scene.blend</code>: Blender 5.2, in the frame of <code>start.blend</code>. Files it references must be inside <code>scene_XX/assets/</code> (subfolders allowed) and referenced by relative paths (<code>//assets/...</code>). No references to files outside <code>assets/</code>.</li>
+      <li><code>scene.glb</code>: alternative, e.g. for methods that do not use Blender. glTF 2.0 binary, evaluated as imported by Blender&rsquo;s glTF importer (default settings) into the frame of <code>start.blend</code>.</li>
+      <li>Each physical object is one mesh object, or several mesh objects (its parts) parented to one empty (in glTF: a parent node without a mesh).</li>
+      <li>Lights and materials are defined to be rendered with the Blender Cycles renderer.</li>
+    </ul>
+
+    <h3>4. log.jsonl</h3>
+    <p>Schema <code>arena_vlm_log/v1</code>, one JSON object per line. Converters for Codex CLI and Claude Code logs are provided.</p>
+    <p>Line 1, run header:</p>
+<pre class="sub-pre">{"type": "run", "schema": "arena_vlm_log/v1", "scene": "scene_01",
+ "harness": {"name": "...", "version": "..."}}</pre>
+    <p>Then one line per model request / tool execution / harness processing (or one non-agentic run line), in order of start time.</p>
+
+    <h4>Model request</h4>
+    <p>Every request to every VLM in the harness (all models, agents, sub-agents, and VLM calls inside tools), including failed requests and retries.</p>
+<pre class="sub-pre">{"type": "call", "id": "c0042", "provider": "openai", "model": "gpt-6-astra", "reasoning": "high",
+ "started_at": "2027-01-01T10:03:12.481Z", "ended_at": "2027-01-01T10:03:40.007Z",
+ "status": "ok", "error": null,
+ "usage": {"input_uncached": 1830, "cache_read": 120400, "cache_write": 0,
+           "output": 3160, "reasoning": 2210},
+ "request": {...},
+ "response": {...}}</pre>
+    <ul>
+      <li><code>id</code>: unique within the log.</li>
+      <li><code>started_at</code>, <code>ended_at</code>: UTC, ISO 8601, millisecond precision.</li>
+      <li><code>status</code>: <code>ok</code> | <code>error</code> | <code>aborted</code>; <code>error</code>: the error message, or <code>null</code>.</li>
+      <li><code>provider</code>, <code>model</code>: the API provider and the model id as sent in the request.</li>
+      <li><code>reasoning</code>: the thinking / reasoning setting as sent in the request, in the provider&rsquo;s terms (effort level such as <code>"high"</code>, or a thinking budget in tokens); <code>null</code> if none.</li>
+      <li><code>usage</code>: token counts of this request from the provider&rsquo;s report; values derived from it are allowed (e.g. uncached input = total input &minus; cached input). <code>0</code>: no tokens of that kind; <code>null</code>: not reported and not derivable. <code>input_uncached + cache_read + cache_write</code> = all input tokens; <code>output</code> includes <code>reasoning</code>.</li>
+      <li><code>request</code>: the request body as sent to the provider (system prompt, messages including tool results, tool definitions, parameters), every image replaced by <code>{"type": "image", "path": "blobs/&lt;sha256&gt;.&lt;ext&gt;"}</code>. Images (here and in responses, tool outputs and harness outputs) are saved in <code>scene_XX/blobs/</code>, file name = SHA-256 of the file bytes, and referenced by relative path.</li>
+      <li><code>response</code>: the response body as returned by the provider, including all reasoning content returned by the provider, if any; <code>null</code> if none. For streaming APIs, the response may be reconstructed from the received stream, keeping all returned content, tool calls, reasoning content and usage.</li>
+    </ul>
+
+    <h4>Tool execution</h4>
+    <p>Every execution of a tool requested by a model.</p>
+<pre class="sub-pre">{"type": "tool", "id": "t0017", "call": "c0042", "tool_call_id": "call_8fK2...",
+ "name": "blender_python", "arguments": {...},
+ "started_at": "2027-01-01T10:03:40.112Z", "ended_at": "2027-01-01T10:04:05.930Z",
+ "status": "ok", "error": null,
+ "output": "...", "images": ["blobs/&lt;sha256&gt;.png"]}</pre>
+    <ul>
+      <li><code>started_at</code>, <code>ended_at</code>, <code>status</code>, <code>error</code>: as for model requests.</li>
+      <li><code>call</code>: <code>id</code> of the model request whose response requested the tool; <code>tool_call_id</code>: the provider&rsquo;s id of that tool call.</li>
+      <li><code>name</code>, <code>arguments</code>: the tool and its arguments as received.</li>
+      <li><code>output</code>: the complete output as returned to the model (text, stdout and stderr, exit code where applicable).</li>
+      <li><code>images</code>: every image in the output.</li>
+    </ul>
+
+    <h4>Harness processing</h4>
+    <p>Each discrete harness operation outside model requests and tool executions: command or script execution, context compaction, file handling, and waiting (rate limits, usage limits, retries). Routine internal bookkeeping and logging need not be recorded.</p>
+<pre class="sub-pre">{"type": "harness", "id": "h0003", "name": "wait_rate_limit", "detail": "...",
+ "started_at": "2027-01-01T10:05:00.000Z", "ended_at": "2027-01-01T10:06:30.000Z",
+ "status": "ok", "error": null, "usage_limit": true,
+ "output": "...", "images": []}</pre>
+    <ul>
+      <li><code>started_at</code>, <code>ended_at</code>, <code>status</code>, <code>error</code>: as for model requests.</li>
+      <li><code>name</code>: the step; <code>detail</code>: its command, arguments or reason.</li>
+      <li><code>usage_limit</code>: <code>true</code> for a wait caused by a rate or usage limit, otherwise <code>false</code>.</li>
+      <li><code>output</code>, <code>images</code>: as for tool executions; empty if the step has no output.</li>
+    </ul>
+
+    <h4>Non-agentic run</h4>
+    <p>A method without a VLM logs the run header and one <code>non-agentic</code> line:</p>
+<pre class="sub-pre">{"type": "non-agentic", "seconds": 1234.5, "hardware": "1x NVIDIA A100 80GB"}</pre>
+    <ul>
+      <li><code>seconds</code>: wall-clock run time of the method on the scene; <code>hardware</code>: the GPUs / CPUs used.</li>
+    </ul>
+
+    <h4>How we compute tokens, price and time</h4>
+    <p>From the log we count: model requests with <code>status: ok</code>, all tool executions, and harness processing without <code>usage_limit: true</code>. Then:</p>
+    <ul>
+      <li>Tokens = sum of <code>usage</code> over the counted model requests.</li>
+      <li>Price = sum over the counted model requests of their tokens at the provider&rsquo;s public list price for their <code>model</code>.</li>
+      <li>Time = wall-clock time covered by the counted records (union of their <code>started_at</code>&ndash;<code>ended_at</code> intervals; overlaps counted once). Non-agentic runs: <code>seconds</code>.</li>
+    </ul>
+    <p>Fields required for the cost; a log may contain only these (e.g. for confidentiality):</p>
+    <ul>
+      <li>Run header: <code>type</code>, <code>schema</code>, <code>scene</code>.</li>
+      <li>Model request: <code>type</code>, <code>provider</code>, <code>model</code>, <code>reasoning</code>, <code>started_at</code>, <code>ended_at</code>, <code>status</code>, <code>usage</code>.</li>
+      <li>Tool execution: <code>type</code>, <code>started_at</code>, <code>ended_at</code>.</li>
+      <li>Harness processing: <code>type</code>, <code>started_at</code>, <code>ended_at</code>, <code>usage_limit</code>.</li>
+      <li>Non-agentic run: <code>type</code>, <code>seconds</code>, <code>hardware</code>.</li>
+    </ul>
+    <p>We recommend submitting the complete log: it lets us verify that the submitted results were produced by the described method. Logs are used for nothing other than the evaluation.</p>
+
+    <h3>5. Example prompt</h3>
+    <p>The task prompt of our default harness, run in the directory written by <code>make_workspace.py</code> with <code>start.blend</code> open:</p>
+<pre class="sub-pre" style="white-space: pre-wrap">Reconstruct the room in the photos as a 3D scene in Blender, using the Blender MCP tools.
+
+The open Blender scene has one camera per photo, at its real pose, with the photo as its background image. The photos are in `images/`; poses and intrinsics are in `cameras.json` (metres, z up).
+
+Model the walls, floor, ceiling, doors, windows and every visible object, at real scale, so the scene matches the photos in shape and appearance from these cameras and from new viewpoints. Give each object a descriptive name and a matching material. When an object is made of several parts, parent all its parts to one empty named after the object. Do not change the cameras. Work only in the current directory.
+
+Use the Cycles render engine, and set up the lights, world and render settings for it in scene.blend.
+
+Save the scene as `scene.blend` in the current directory. When you stop, the saved `scene.blend` is your final result.</pre>
+  </div>
+</main>
+<div style="height:56px"></div>
+</body>
+</html>

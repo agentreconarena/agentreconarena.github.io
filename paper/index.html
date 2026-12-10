@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentReconArena</title>
+<meta name="description" content="AgentReconArena: Benchmarking VLM Agents on 3D Reconstruction. Agents rebuild real ScanNet++ scenes in Blender from posed photos; the scenes are scored on geometry, object matching, layout, visual fidelity and physical stability.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261209b">
+<link rel="icon" type="image/svg+xml" href="wordmark/favicon_final_v8d.svg">
+<link rel="preload" href="data.json" as="fetch" crossorigin>   <!-- fetched by app.js and gallery.js; starts with the page (load time, 2026-11-24) -->
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+
+<!-- top navigation (user 2026-12-09): Arena (coming soon) / Paper (/paper/, this page) / Submit (/submit/); / = Arena, redirects to /paper/ for now -->
+<div class="topnav">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="wordmark/favicon_final_v8d.svg" alt="" width="24" height="24"><span>AgentReconArena</span></a>
+    <nav aria-label="Site">
+      <span class="tn soon" title="Coming soon" aria-disabled="true">Arena<small>soon</small></span>
+      <a class="tn on" href="./" aria-current="page">Paper</a>
+      <a class="tn" href="../submit/">Submit</a>
+    </nav>
+  </div>
+</div>
+
+<header class="wrap" id="top">
+  <h1><img class="wordmark" src="wordmark/wordmark_final_v8d.svg" alt="AgentReconArena" width="786" height="98"><span class="sub">Benchmarking VLM Agents on 3D Reconstruction</span></h1>
+  <div class="authors">
+    <span class="au"><a href="https://derkleineli.github.io/">Haoxuan Li</a><sup>1</sup>,</span> <span class="au"><a href="https://ziyaerkoc.com/">Ziya Erkoç</a><sup>1</sup>,</span> <span class="au"><a href="https://www.linkedin.com/in/sebastian-s-schwarz/">Sebastian Schwarz</a><sup>2</sup>,</span>
+    <span class="au"><a href="https://craigleili.github.io/">Lei Li</a><sup>3</sup>,</span> <span class="au"><a href="https://www.3dunderstanding.org/index.html">Angela Dai</a><sup>1</sup>,</span> <span class="au"><a href="https://www.niessnerlab.org/">Matthias Nießner</a><sup>1</sup></span>
+  </div>
+  <div class="affil">
+    <span class="au"><sup>1</sup>Technical University of Munich</span> &nbsp; <span class="au"><sup>2</sup>AUDI AG</span> &nbsp; <span class="au"><sup>3</sup>University of Virginia</span>
+  </div>
+  <div class="buttons">
+    <a class="btn" href="https://arxiv.org/pdf/2612.15179" target="_blank" rel="noopener"><!-- file-pdf: Font Awesome Free 6.5.1, https://fontawesome.com, CC BY 4.0 --><svg viewBox="0 0 512 512" aria-hidden="true"><path d="M0 64C0 28.7 28.7 0 64 0L224 0l0 128c0 17.7 14.3 32 32 32l128 0 0 144-208 0c-35.3 0-64 28.7-64 64l0 144-48 0c-35.3 0-64-28.7-64-64L0 64zm384 64l-128 0L256 0 384 128zM176 352l32 0c30.9 0 56 25.1 56 56s-25.1 56-56 56l-16 0 0 32c0 8.8-7.2 16-16 16s-16-7.2-16-16l0-48 0-80c0-8.8 7.2-16 16-16zm32 80c13.3 0 24-10.7 24-24s-10.7-24-24-24l-16 0 0 48 16 0zm96-80l32 0c26.5 0 48 21.5 48 48l0 64c0 26.5-21.5 48-48 48l-32 0c-8.8 0-16-7.2-16-16l0-128c0-8.8 7.2-16 16-16zm32 128c8.8 0 16-7.2 16-16l0-64c0-8.8-7.2-16-16-16l-16 0 0 96 16 0zm80-112c0-8.8 7.2-16 16-16l48 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-32 0 0 32 32 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-32 0 0 48c0 8.8-7.2 16-16 16s-16-7.2-16-16l0-64 0-64z"/></svg>Paper</a>
+    <a class="btn" href="https://arxiv.org/abs/2612.15179" target="_blank" rel="noopener"><!-- arxiv: Academicons arxiv.svg (same glyph as TriFlow ai-arxiv), https://jpswalsh.github.io/academicons/, SIL OFL 1.1 --><svg viewBox="0 0 448 512" aria-hidden="true"><path transform="matrix(1.5499998,0,0,-1.5499998,-123.19936,553.59966)" d="m 119.65,351.996 c -5.84961,0.13477 -11.1943,-3.29883 -13.502,-8.67578 -2.19629,-5.27051 -0.61914,-8.9668 4.19727,-15.8652 7.05469,-10.3799 78.8242,-96.5625 78.8242,-96.5625 l -15.8828,-14.8633 c -13.3809,-13.3779 -13.9561,-31.333 -1.50977,-43.7754 l 18.4922,-17.6133 -51.5977,-63.377 c -4.00586,-4.26758 -6.48535,-11.7559 -4.24805,-17.1309 2.27832,-5.53613 7.69727,-9.12891 13.6836,-9.07031 3.83398,0.0957 7.43262,1.87402 9.83789,4.86133 l 61.3691,57.0566 94.5762,-90.0703 c 3.19434,-3.08398 7.44336,-4.83984 11.8828,-4.91016 1.60449,0.0039 3.19824,0.245117 4.73242,0.714844 5.7793,1.80566 10.249,6.41797 11.8711,12.252 1.2998,5.47363 -0.27637,11.2334 -4.18164,15.2832 l -83.0859,100.011996 14.8789,13.834 c 11.0957,10.0029 11.1543,27.3906 0.12695,37.4688 l -16.2949,15.6309 56.2559,66.4434 0.0742,0.0859 0.0664,0.0899 c 5.02734,6.53125 7.43164,11.5615 4.83984,17.9395 -3.13379,5.96875 -8.69727,10.29 -15.2559,11.8516 -0.67676,0.0908 -1.35938,0.13574 -2.04297,0.13671 l -0.004,-0.0117 c -4.42871,-0.27051 -8.61035,-2.13086 -11.7754,-5.24023 l -0.13086,-0.10743 -0.12304,-0.11132 -65.207,-59.127 -89.8965,86.2402 c 0,0 -5.33398,6.47754 -10.9707,6.61133 z m 178.104,-33.041 c 0.47852,-0.002 0.95703,-0.0332 1.43164,-0.0957 4.84277,-1.33301 8.95605,-4.54004 11.4316,-8.91016 1.44922,-3.5625 1.00293,-6.45703 -4.19727,-13.2148 l -56.0586,-66.2188 -26.375,25.3027 64.9551,58.9062 c 2.33887,2.41504 5.46484,3.91113 8.8125,4.2168 v 0.0137 z M 192.436,227.402 334.446,57.244 c 2.78711,-3.48926 4.5293,-6.97949 3.3418,-10.9121 -1.16113,-4.30273 -4.43457,-7.71777 -8.68555,-9.05664 -1.08105,-0.333984 -2.20508,-0.503906 -3.33594,-0.505859 -3.20801,0.07617 -6.26953,1.35645 -8.57617,3.58789 l -142.033,135.284999 c -11.1719,11.1719 -9.48242,26.0195 1.39258,36.8945 z"/></svg>arXiv</a>
+    <a class="btn soon" aria-disabled="true" title="Link follows"><!-- github: Font Awesome Free 6.5.1 (brands), https://fontawesome.com, CC BY 4.0 --><svg viewBox="0 0 496 512" aria-hidden="true"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>Code (coming soon)</a>
+    <a class="btn" href="https://huggingface.co/datasets/lihcxr/AgentReconArena" target="_blank" rel="noopener"><svg viewBox="0 0 16 16"><ellipse cx="8" cy="3.5" rx="6" ry="2.5"/><path d="M2 4v8c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V4c0 1.4-2.7 2.5-6 2.5S2 5.4 2 4z"/></svg>Data</a>
+    <a class="btn soon arena" aria-disabled="true" title="Coming soon"><!-- arena (user 2026-11-24: replaces the Arena section); icon = the pinned v8d favicon (compass-A, #0b57d0) --><svg class="btn-ico" viewBox="-160 -1620 1720 1720" aria-hidden="true"><path fill-rule="evenodd" d="M120.8 -307.0 L499.0 -1156.4 A250.0 250.0 0 1 1 877.7 -1157.2 L1256.3 -307.0 L1277.6 -41.0 A38.0 38.0 0 0 1 1211.3 -12.8 L949.8 -307.0 L688.5 -893.8 L427.3 -307.0 L344.0 -307.0 L26.1 80.0 L204.0 -307.0 Z M568.0 -1320.0 a120.0 120.0 0 1 0 240.0 0 a120.0 120.0 0 1 0 -240.0 0 Z"/><path d="M377.8 -540.0 Q688.5 -430.0 999.3 -540.0" stroke="currentColor" stroke-width="150" fill="none"/></svg>Arena (coming soon)</a>
+    <a class="btn" href="https://youtu.be/Q_nzKeIPUIc" target="_blank" rel="noopener"><svg viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z"/></svg>Video</a>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<div class="wrap">
+  <figure class="teaser">
+    <div class="strip-scroll"><div class="strip">
+      <div class="strip-labels">
+        <div><span class="l1">Real 3D Scene</span></div>
+        <div><span class="l1">Non-agentic</span><span class="l2">BLASt3R + HY-World 2.0</span></div>
+        <div><img src="img/logos/claude.png" alt=""><span class="l1">Claude Opus 5.5 (xhigh)</span><span class="l2">default harness</span></div>
+        <div><img src="img/logos/openai.png" alt=""><span class="l1">GPT-6 Astra (high)</span><span class="l2">default harness</span></div>
+        <div><img src="img/logos/openai.png" alt=""><span class="l1">GPT-6 Astra (high)</span><span class="l2">augmented harness</span></div>
+      </div>
+      <video id="teaser" data-src="media/teaser.mp4?v=4" poster="media/teaser_mid.jpg?v=4" autoplay muted loop playsinline preload="auto"></video>
+    </div></div>
+    <figcaption class="teaser-cap"><b>AgentReconArena</b> is a benchmark for agentic 3D reconstruction on real ScanNet++ captures. Unlike non-agentic methods that output a point cloud or a radiance field, agents reconstruct each scene in Blender from posed photos as a structured scene of separate, editable objects with their materials and lights, ready for editing and simulation.</figcaption>
+    <h2 class="tp-title" id="results">Benchmark results</h2>
+    <div class="card pad teaser-charts" id="t-panel"></div>
+    <p class="teaser-cap tp-cap"><b>AgentReconArena</b> studies the two factors behind reconstruction quality, the base model and the harness; this panel reports the numerical results. You can switch between <code>Base models</code> and <code>Harnesses</code>, and between <code>Cost</code> (a score-cost plot) and <code>Radar</code> (the five aspect scores). In the <code>Cost</code> view, the buttons beside the axes choose the aspect on the y axis and cost, tokens or time on the x axis. You may use the list on the right to select which models and thinking levels, or which harnesses, are shown.</p>
+  </figure>
+
+  <section id="gallery">
+    <h2>Results gallery</h2>
+    <div class="card pad">
+      <div class="gal-row gal-c"><div class="chips" id="g-scene" role="group" aria-label="scene"></div>
+        <span class="seg" id="g-mode" role="group" aria-label="view"><button data-v="3d" class="on">3D</button><button data-v="img">2D</button></span></div>
+      <div class="viewer" id="viewer">
+        <div class="vstatus" id="v-status">Loading…</div>
+        <div class="imgpane" id="v-img" style="display:none"><img id="v-img-a" alt=""><div class="clip" id="v-img-clip"><img id="v-img-b" alt=""></div></div>
+        <div class="split" id="v-split"><div class="knob" id="v-knob"></div></div>
+        <label class="vlabel vpick l" id="v-lab-l"><select id="g-left" aria-label="left side"></select></label><label class="vlabel vpick r" id="v-lab-r"><select id="g-right" aria-label="right side"></select></label>
+      </div>
+      <div class="g-foot"><div class="thumbs" id="v-thumbs" style="display:none"></div>
+      <p class="cap g-cap" id="g-cap"></p></div>
+    </div>
+  </section>
+
+  <section id="abstract">
+    <h2>Abstract</h2>
+    <div class="abstract-text">
+      <p>Vision-language model (VLM) agents have recently been applied to 3D reconstruction. Instead of a point cloud or a radiance field, they produce structured scenes of separate, editable objects, enabling applications in content creation, digital twins, simulation, and robotics.</p>
+      <p>We introduce AgentReconArena, a comprehensive benchmark for agentic structured 3D reconstruction on real ScanNet++ captures. It scores five complementary aspects, covering geometry, object matching, layout, visual fidelity and physical stability, and complements the perceptual aspects with human and VLM studies.</p>
+      <p>By making five complementary aspects of structured reconstruction measurable and attributing progress to the base model or to individual harness components, AgentReconArena provides a foundation for understanding and advancing agentic 3D reconstruction.</p>
+    </div>
+  </section>
+
+  <section id="video">
+    <h2>Video</h2>
+    <!-- YouTube embed (user 2026-11-24: the supp video goes to YouTube). Set data-yt to the video id once uploaded;
+         until then the local 1080p copy plays. -->
+    <div class="vid-wrap" id="yt" data-yt="Q_nzKeIPUIc">
+      <video class="vid" controls preload="none" data-poster="media/supp_video_poster.jpg" playsinline>
+        <source src="media/supp_video_1080p.mp4" type="video/mp4">
+      </video>
+    </div>
+    <script>
+      (() => { const w = document.getElementById('yt'), id = w.dataset.yt; if (!id) return;
+        w.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0" title="AgentReconArena supplementary video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>`; })();
+    </script>
+  </section>
+
+  <section id="task">
+    <h2>Benchmark setup</h2>
+    <!-- the paper's overview figure on the page background (transparent export, build/convert_overview_alpha.sbatch) and its caption (user 2026-11-24) -->
+    <figure class="ov-fig">
+      <img src="media/overview.svg?v=2" onerror="this.onerror=null;this.src='media/overview_alpha.webp?v=1'" alt="Overview of AgentReconArena: scene processing, agents and harnesses, evaluation" width="2400" height="1025" loading="lazy" decoding="async" fetchpriority="low">   <!-- vector figure (build/overview_svg.py + overview_svg_shrink.py); the WebP is the fallback -->
+      <figcaption class="ov-cap">Overview of AgentReconArena. <b>(1) Scene processing</b>: we group real scenes by the number of rooms and their complexity, select sparse input photos and held-out evaluation photos by maximizing the observed region, and annotate object masks and the subsets of objects for object matching (𝒪<sub>match</sub>) and for the physics simulation (𝒪<sub>sim</sub>). <b>(2) Agents and harnesses</b>: from the posed input photos, an agent builds a Blender scene in a sandbox through the Blender MCP server; we change the base model and the activated harness components to study their effects. <b>(3) Evaluation</b>: geometry is compared with the laser scan in the observed region, objects are matched to the annotated masks, physical stability is tested in simulation, and layout and visual fidelity compare renders with the evaluation photos by DINOv3 patch and image similarity; the overall score is the mean of the five, complemented by pairwise render comparisons by humans and VLMs.</figcaption>
+    </figure>
+  </section>
+
+  <section id="leaderboard">
+    <h2>Leaderboard</h2>
+    <p class="lead">The newly released <img class="inl-logo" src="img/logos/openai.png" alt="">GPT-6.2 Astra leads the leaderboard, followed by <img class="inl-logo" src="img/logos/claude.png" alt="">Claude Fable 5.2. Open-weight models fall behind the closed models overall.</p>
+    <div class="card pad">
+      <div class="lbt-wrap"><table class="lbt" id="lbt"><thead></thead><tbody></tbody></table></div>
+    </div>
+    <p class="teaser-cap an-cap">We list non-agentic methods for reference. They do not output a scene with separate objects, so they are not ranked. The arena will also accept and rank non-agentic methods that output a structured scene with separate objects.</p>
+  </section>
+
+  <section id="validity">
+    <h2>Metric validity</h2>
+    <div class="two">
+      <div class="card pad">
+        <h3 class="concl">Controlled edits show that the layout score is most sensitive to object movements, and the object matching score is most sensitive to hidden and distorted objects.</h3>
+        <div class="controls" style="margin-top:8px"><span class="seg" id="mt-s"><button data-v="real" class="on">Real</button><button data-v="synthetic">Synthetic</button></span></div>
+        <div id="mt-table" class="tablewrap"></div>
+      </div>
+      <div class="card pad">
+        <h3 class="concl">Human and VLM judgments highly correlate with our overall score.</h3>
+        <div class="controls" style="margin-top:8px"><span class="seg" id="us-j"><button data-v="human" class="on">Human</button><button data-v="vlm">VLM</button></span></div>
+        <div class="chart" id="us-scatter"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="agentic">
+    <h2>Agentic vs. non-agentic</h2>
+    <div class="card pad" id="an-panel"></div>
+    <p class="teaser-cap an-cap">Agentic methods output a structured scene of separate objects, which makes it better suited for editing and simulation. While agentic methods still lag behind state-of-the-art non-agentic methods in geometry and visual fidelity, the gap has been largely reduced in the past three months (Sep. 2026 &ndash; Dec. 2026). We expect progress in VLMs and harnesses to bring agentic methods to the level of non-agentic methods in these aspects in the near future, making them more practical for real-world applications.</p>
+    <div class="card pad" style="margin-top:16px">
+      <div class="controls den-head"><h3>Effect of input density</h3><span class="seg" id="d-m"><button data-v="geo" class="on">Geometry</button><button data-v="vis">Visual fidelity</button></span><span class="cap" style="margin-left:auto">8 scenes</span></div>
+      <div class="chart" id="d-lines"></div>
+    </div>
+    <p class="teaser-cap an-cap">With 4 views, the agent in the augmented harness reaches the best geometry and is close to the non-agentic methods in visual fidelity; with more views, agents fall behind the best non-agentic method in both aspects.</p>
+  </section>
+
+  <section id="harness">
+    <h2>Harness study</h2>
+    <p class="lead">We split existing agentic 3D systems into 21 harness components and test each alone and in combination.</p>
+    <div class="card pad" id="h-panel"></div>
+    <p class="teaser-cap an-cap"><code>reference geometry</code> and the <code>render check</code> improve geometry and layout, <code>per-object builders and assembler</code> improves object matching and visual fidelity, and the <code>geometry check</code> improves physical stability. Combining <code>reference geometry</code>, <code>per-object builders</code> and <code>geometry check</code> gives the <b>augmented harness</b>, which improves every aspect and reaches the best overall score.</p>
+    <div class="card pad" style="margin-top:16px">
+      <div class="den-head"><h3>Other settings</h3><span class="os-legend"><span class="aa-k"><svg width="24" height="8" viewBox="0 0 24 8"><line x1="0" y1="4" x2="24" y2="4" stroke="#5f6368" stroke-width="1.5" stroke-dasharray="5 3"/></svg>Default harness</span><span class="aa-k"><svg width="24" height="8" viewBox="0 0 24 8"><line x1="0" y1="4" x2="24" y2="4" stroke="#0b57d0" stroke-width="1.5"/></svg>Augmented harness</span></span></div>
+      <div class="os-grid" id="g-radars"></div>
+    </div>
+    <p class="teaser-cap an-cap">The augmented harness also improves the overall score in other setups, such as different input sparsity or base models.</p>
+  </section>
+
+
+
+
+  <section id="bibtex">
+    <h2 style="display:flex;justify-content:space-between;align-items:center">BibTeX <button class="btn" id="copy-bib">Copy</button></h2>
+    <pre id="bib">@article{agentreconarena2026,
+  title   = {AgentReconArena: Benchmarking VLM Agents on 3D Reconstruction},
+  author  = {Li, Haoxuan and Erko{\c{c}}, Ziya and Schwarz, Sebastian and Li, Lei and Dai, Angela and Nie{\ss}ner, Matthias},
+  journal = {arXiv preprint arXiv:2612.15179},
+  year    = {2026}
+}</pre>
+  </section>
+</div>
+
+<!-- section jump nav (user 2026-11-24), after 4dcodebench.com's .pnav: a dot per section on a thin track, the current one in blue;
+     fixed just left of the 1280 px content column (app.js sideNav), hidden when the margin is too narrow for it -->
+<nav class="snav" id="snav" aria-label="Sections"><span class="snav-track"></span>
+  <a href="#top" data-sec="top"><b></b><span>Top</span></a>
+  <a href="#results" data-sec="results"><b></b><span>Results</span></a>
+  <a href="#gallery" data-sec="gallery"><b></b><span>Gallery</span></a>
+  <a href="#abstract" data-sec="abstract"><b></b><span>Abstract</span></a>
+  <a href="#video" data-sec="video"><b></b><span>Video</span></a>
+  <a href="#task" data-sec="task"><b></b><span>Setup</span></a>
+  <a href="#leaderboard" data-sec="leaderboard"><b></b><span>Leaderboard</span></a>
+  <a href="#validity" data-sec="validity"><b></b><span>Metric validity</span></a>
+  <a href="#agentic" data-sec="agentic"><b></b><span>Agentic vs. non-agentic</span></a>
+  <a href="#harness" data-sec="harness"><b></b><span>Harness study</span></a>
+  <a href="#bibtex" data-sec="bibtex"><b></b><span>BibTeX</span></a>
+</nav>
+<footer class="wrap">
+  Page layout adapted from the <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a> template (CC BY-SA 4.0).
+</footer>
+<div class="tip" id="tip"></div>
+
+<script src="app.js?v=20261209b"></script>
+<script type="module" src="gallery.js?v=20261125a"></script>
+</body>
+</html>

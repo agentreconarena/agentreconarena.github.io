@@ -1,0 +1,660 @@
+/* AgentReconArena project page. Tokens follow the supplementary video (hf_draft): Roboto 500/700, four sizes, one accent. */
+:root {
+  --bg: #f5f5f5; --card: #ffffff; --text: #000000; --muted: #444746;
+  --accent: #0b57d0; --tint: #d3e3fd; --line: #e0e0e0; --line2: #b4b4b4;
+  --r: 8px;
+  --f-title: 40px; --f-h: 28px; --f-body: 18px; --f-cap: 14px;
+  --w: 1280px; --gut: 24px;
+}
+@media (max-width: 640px) {
+  :root { --f-title: 28px; --f-h: 22px; --f-body: 16px; --f-cap: 13px; --gut: 16px; }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: 'Roboto', system-ui, sans-serif; font-weight: 400; font-size: var(--f-body); line-height: 1.55;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+b, strong, h1, h2, h3, th { font-weight: 700; }
+h1, h2, h3, p { margin: 0; }
+.wrap { max-width: calc(var(--w) + 2 * var(--gut)); margin: 0 auto; padding: 0 var(--gut); }
+section { padding: 56px 0 0; }
+section:last-of-type { padding-bottom: 56px; }
+h2 { font-size: var(--f-h); line-height: 1.25; margin-bottom: 16px; }
+h2 .num { color: var(--muted); margin-right: 12px; }
+h3 { font-size: var(--f-body); margin-bottom: 4px; }
+.cap, figcaption, .muted { font-size: var(--f-cap); color: var(--muted); }
+p + p { margin-top: 12px; }
+.lead { margin-bottom: 24px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); }
+.pad { padding: 20px; }
+@media (max-width: 640px) { .pad { padding: 14px; } }
+
+/* header */
+/* title block: sizes and spacing copied from derkleineli.github.io/triflow (Nerfies/Bulma: hero-body 4rem (plain .hero, not .publication-header), title is-1 48px lh 1.1 mb 2rem, is-size-5 20px, body lh 1.6, author-block mr .5rem, blocks mb 1.5rem) */
+header.wrap { text-align: center; padding-top: 64px; padding-bottom: 64px; }
+header h1 { font-size: 48px; line-height: 1.25; margin-bottom: 32px; }
+header h1 .sub { display: block; }
+.authors, .affil { font-size: 20px; line-height: 1.6; margin-bottom: 24px; }
+.authors .au, .affil .au { display: inline-block; margin-right: 8px; }
+.authors sup, .affil sup { font-size: 0.7em; }
+.affil { color: var(--muted); }
+.placeholder { outline: 1px dashed var(--line2); outline-offset: 4px; border-radius: 2px; }
+.ph-tag { display: inline-block; font-size: var(--f-cap); color: var(--muted); border: 1px dashed var(--line2); border-radius: var(--r); padding: 0 8px; margin-left: 6px; }
+.buttons { display: flex; flex-wrap: wrap; gap: 0; justify-content: center; margin-top: 0; }
+.buttons > * { margin: 8px 4px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 18px;
+  border-radius: 20px; background: var(--text); color: #fff; font-size: var(--f-cap); font-weight: 700; border: 0;
+}
+.btn:hover { text-decoration: none; background: var(--muted); }
+.btn svg { width: 16px; height: 16px; fill: currentColor; }
+.btn.soon { background: var(--card); color: var(--muted); border: 1px solid var(--line); cursor: default; }
+.stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 32px; margin-top: 32px; }
+.stats div { font-size: var(--f-cap); color: var(--muted); }
+.stats b { display: block; font-size: var(--f-h); color: var(--accent); line-height: 1.2; }
+
+/* media */
+video, img { display: block; max-width: 100%; }
+.teaser { margin-top: 40px; }
+.teaser { margin-left: 0; margin-right: 0; margin-bottom: 0; }   /* no default figure bottom margin: the next section keeps the normal 56 px gap (user 2026-11-30) */
+/* turntable strip: the video holds only the five tiles (4K x 56..3784, i.e. 1864 of 1920 px at 1080p: tiles 360, gaps 16) */
+.strip-scroll { overflow: visible; }
+.strip-labels { display: grid; grid-template-columns: repeat(5, 1fr); column-gap: 0.858%; align-items: end; text-align: center; margin-bottom: 0; position: relative; z-index: 1; }
+.strip-labels > div { line-height: 1.3; }
+.strip-labels img { height: 1em; width: auto; display: inline-block; vertical-align: -0.14em; margin-right: 6px; }
+.strip-labels .l1 { font-weight: 700; }
+.strip-labels .l2 { display: block; font-size: var(--f-cap); color: var(--muted); }
+.teaser video { width: 100%; display: block; aspect-ratio: 1920 / 388; background: var(--bg); margin: -2% 0 0; }  /* the strip has blank margin above/below the models; tighten labels / strip / charts */
+.teaser-charts { margin-top: 0; position: relative; z-index: 1; }
+/* teaser chart panel, styled after artificialanalysis.ai (this panel only; overrides the page's grey + accent chart rule).
+   AA values: card border hsl(0 0% 85%) radius 8px padding 16px; title 20px (their serif; Roboto here); subtitle 12px #737373;
+   underline tabs 14px medium #404040 -> #000; toggle group h 32px 12px border #f5f5f5; grid #ccc dash 2 4 horizontal;
+   ticks 12px #6B7280; tooltip white, border #e5e5e5, radius 6px, 12px, small shadow; quadrant rgba(144,238,144,.25). */
+:is(#t-panel, #an-panel, #h-panel).aa { border-color: #d9d9d9; border-radius: 8px; padding: 16px; background: #fff; }
+.aa-tabs { display: flex; flex-wrap: wrap; border-bottom: 1px solid #e5e5e5; margin: -4px 0 14px; }
+.aa-tabs button { font: inherit; font-size: 14px; font-weight: 400; color: #404040; background: none; border: 0; border-bottom: 2px solid transparent; padding: 8px 24px; margin-bottom: -1px; cursor: pointer; }
+.aa-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px 24px; }
+.aa-head h3 { font-size: var(--f-h); font-weight: 400; line-height: 1.3; margin: 0; }
+.aa-sub { font-size: var(--f-cap); color: #737373; line-height: 1.5; }
+.aa-tools { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+.aa-tg { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.aa-tg button { font: inherit; font-size: var(--f-cap); height: 32px; padding: 0 12px; border: 1px solid #f5f5f5; border-radius: 4px; background: #fff; color: #404040; cursor: pointer; }
+.aa-tg button:hover { border-color: #404040; }
+.aa-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14px; margin: 10px 0 0 4px; }
+.aa-k { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.aa-q { display: inline-block; width: 16px; height: 12px; border-radius: 2px; background: rgba(144,238,144,0.25); border: 1px solid rgba(144,238,144,0.4); }
+.aa-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 10px; }
+.aa-chips button { font: inherit; font-size: var(--f-cap); padding: 3px 8px; border: 1px solid #f5f5f5; border-radius: 4px; background: #fff; color: #404040; cursor: pointer; }
+.aa-chips button:hover { border-color: #404040; }
+.tp-body { margin-top: 8px; }
+.tp-body.radar { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; align-items: center; }
+@media (max-width: 760px) { .tp-body.radar { grid-template-columns: 1fr; } .aa-tabs button { padding: 8px 14px; } }
+/* "by Model Release" scatter: ticks 11 px recharts default #666, axis titles 13 px #000, point labels 11 px 400 with white halo */
+.aa-svg text.aa-tick { font-size: var(--f-cap); fill: #666; }
+.aa-svg text.aa-axis { font-size: var(--f-cap); fill: #000; font-weight: 400; }
+.aa-svg text.aa-lbl { font-size: var(--f-cap); font-weight: 400; paint-order: stroke; stroke: #fff; stroke-linejoin: round; }
+.aa-legend { display: block; margin: 10px 0 0 4px; }
+.aa-legend-top { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14px; }
+.aa-legend-items { display: flex; flex-wrap: wrap; font-size: 14px; margin-top: 8px; }
+.aa-li2 { padding: 2px 6px; cursor: default; }
+.aa-tt .h { display: flex; align-items: center; gap: 6px; font-weight: 400; color: #404040; margin-bottom: 4px; }
+.aa-tt .h i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+.aa-tt .row { display: flex; justify-content: space-between; gap: 12px; color: #404040; }
+.aa-tt .row b { color: #171717; font-weight: 400; }
+.aa-tt .f { margin-top: 4px; color: #a3a3a3; font-size: var(--f-cap); max-width: 280px; }
+.aa-li { margin-top: 10px; font-size: 14px; }
+.aa-li b { margin-left: 8px; }
+.aa-li .aa-sub { margin-left: 16px; }
+.aa-tt { font-size: var(--f-cap); line-height: 1.5; }
+.aa-tt > span { color: #737373; margin-left: 6px; }
+.aa-tt .d { color: #737373; max-width: 260px; }
+#tip:has(.aa-tt) { border-color: #e5e5e5; border-radius: 6px; padding: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+@media (max-width: 760px) { .strip-labels { font-size: 2.1vw; } .strip-labels .l2 { font-size: 1.7vw; } .strip-labels img { margin-right: 0.3em; } }
+.teaser figcaption { margin-top: 8px; text-align: center; }
+.vid { width: 100%; border-radius: var(--r); background: #000; aspect-ratio: 16 / 9; }
+
+/* pipeline + aspects */
+.pipeline svg { width: 100%; height: auto; }
+.aspects { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 16px; }
+@media (max-width: 1100px) { .aspects { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 640px) { .aspects { grid-template-columns: 1fr 1fr; } }
+.aspect { overflow: hidden; }
+.aspect video { width: 100%; aspect-ratio: 3840 / 1990; background: var(--bg); object-fit: cover; }
+.aspect .body { padding: 14px 16px 16px; }
+.aspect .def { font-size: var(--f-cap); color: var(--muted); }
+.aspect details { margin-top: 8px; font-size: var(--f-cap); }
+.aspect summary { cursor: pointer; color: var(--accent); font-weight: 700; list-style: none; }
+.aspect summary::-webkit-details-marker { display: none; }
+.aspect summary::before { content: '+ '; }
+.aspect details[open] summary::before { content: '– '; }
+.aspect details p { margin-top: 6px; color: var(--text); }
+.overall-note { margin-top: 16px; }
+
+/* controls */
+.controls { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; margin-bottom: 12px; }
+.seg { display: inline-flex; border: 1px solid var(--line2); border-radius: var(--r); overflow: hidden; }
+.seg button {
+  font: inherit; font-size: var(--f-cap); font-weight: 400; background: var(--card); color: var(--text);
+  border: 0; border-left: 1px solid var(--line2); padding: 6px 12px; cursor: pointer;
+}
+.seg button:first-child { border-left: 0; }
+.ctl-label { font-size: var(--f-cap); color: var(--muted); margin-right: 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  font: inherit; font-size: var(--f-cap); border: 1px solid var(--line2); background: var(--card); color: var(--text);
+  border-radius: var(--r); padding: 4px 10px; cursor: pointer;
+}
+
+/* charts */
+.chart svg { width: 100%; height: auto; display: block; overflow: visible; }
+.chart text { font-family: 'Roboto', sans-serif; font-size: 14px; font-weight: 400; fill: var(--muted); }
+.chart .ax line, .chart .ax path { stroke: var(--line2); stroke-width: 1; fill: none; }
+.chart .grid line { stroke: var(--line); stroke-width: 1; }
+.chart .pt { fill: var(--card); stroke: var(--muted); stroke-width: 1.5; cursor: pointer; }
+.chart .pt.filled { fill: var(--muted); }
+.chart .lvl { stroke: var(--line2); stroke-width: 1.5; fill: none; }
+.chart .pareto { stroke: var(--text); stroke-width: 1; fill: none; stroke-dasharray: 4 3; }
+.chart .hl .pt, .chart .pt.hl { stroke: var(--accent); fill: var(--accent); }
+.chart .hl .lvl, .chart .lvl.hl { stroke: var(--accent); }
+.chart .hl text, .chart text.hl { fill: var(--accent); }
+.chart .dim { opacity: 0.25; }
+.chart .bar { fill: var(--line2); }
+.chart .bar.hl { fill: var(--accent); }
+.chart .refline { stroke: var(--text); stroke-width: 1; stroke-dasharray: 3 3; }
+.chart .lbl-strong { fill: var(--text); }
+.tip {
+  position: fixed; pointer-events: none; z-index: 50; background: var(--card); border: 1px solid var(--line2);
+  border-radius: var(--r); padding: 6px 10px; font-size: var(--f-cap); color: var(--text); display: none; max-width: 280px;
+}
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 760px) { .two { grid-template-columns: 1fr; } }
+
+/* table */
+.tablewrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table { border-collapse: collapse; width: 100%; font-size: var(--f-cap); }
+th, td { padding: 7px 8px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); cursor: pointer; user-select: none; position: sticky; top: 0; background: var(--card); }
+th.l, td.l { text-align: left; }
+th.sorted { color: var(--accent); }
+th.sorted::after { content: ' ↓'; }
+th.sorted.asc::after { content: ' ↑'; }
+tbody tr:hover, tbody tr.hl { background: var(--tint); }
+td.best { font-weight: 700; }
+td .tag { font-size: var(--f-cap); color: var(--muted); border: 1px solid var(--line2); border-radius: var(--r); padding: 0 5px; margin-left: 6px; }
+td input { accent-color: var(--accent); margin: 0; cursor: pointer; }
+tr.ref td { color: var(--muted); }
+
+/* gallery */
+.viewer { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--r); background: var(--card); border: 1px solid var(--line); touch-action: none; }
+@media (max-width: 640px) { .viewer { aspect-ratio: 4 / 3; } }
+.viewer canvas { width: 100% !important; height: 100% !important; display: block; }
+.viewer .imgpane { position: absolute; inset: 0; }
+.viewer .imgpane img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: var(--card); }
+.viewer .clip { position: absolute; inset: 0; overflow: hidden; }
+.split { position: absolute; top: 0; bottom: 0; width: 0; border-left: 2px solid var(--accent); pointer-events: none; display: none; }
+.split .knob {
+  position: absolute; top: 50%; left: -15px; width: 28px; height: 28px; margin-top: -14px; border-radius: 50%;
+  background: var(--accent); pointer-events: auto; cursor: ew-resize;
+}
+.vlabel { position: absolute; top: 10px; font-size: var(--f-cap); background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 2px 8px; pointer-events: none; }
+.vlabel.l { left: 10px; } .vlabel.r { right: 10px; }
+.vstatus { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: var(--f-cap); color: var(--muted); }
+.vhint { position: absolute; bottom: 10px; left: 10px; font-size: var(--f-cap); color: var(--muted); pointer-events: none; }
+.thumbs { display: flex; gap: 6px; margin-top: 8px; overflow-x: auto; }
+.thumbs img { width: 96px; border-radius: 4px; border: 2px solid transparent; cursor: pointer; }
+.thumbs img.on { border-color: var(--accent); }
+.gal-row { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; margin-bottom: 10px; }
+
+/* metric validity */
+.delta td, .delta th { text-align: left; cursor: default; position: static; }
+.delta .cell { display: flex; align-items: center; gap: 8px; }
+.delta .b { height: 8px; background: var(--line2); border-radius: 2px; }
+.delta .b.hl { background: var(--accent); }
+
+/* bibtex */
+pre { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; overflow-x: auto; font-size: var(--f-cap); margin: 0; }
+.copy { float: right; margin: 0 0 8px 8px; }
+footer { padding: 32px 0 48px; font-size: var(--f-cap); color: var(--muted); text-align: center; }
+/* grid / flex children may shrink below their content (tables scroll inside .tablewrap) */
+.two > *, .aspects > *, .card { min-width: 0; }
+.seg { flex-wrap: wrap; }
+.au { white-space: nowrap; }
+
+/* title block sizes follow derkleineli.github.io/triflow (Bulma is-1 / is-size-5; mobile 2.5rem / 1rem) */
+@media (max-width: 768px) { header.wrap { padding-top: 48px; padding-bottom: 32px; } header h1 { font-size: 40px; line-height: 1.2; margin-bottom: 24px; } .authors, .affil { font-size: 16px; } }
+
+/* setup selector column (after AA's "N of M" release selector); desktop: fixed column as tall as the chart, phones: dropdown */
+:is(#t-panel, #an-panel, #h-panel) .tp-body { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 16px; align-items: start; }
+:is(#t-panel, #an-panel, #h-panel) .tp-body.radar { grid-template-columns: minmax(0, 1fr) 260px; }
+:is(#t-panel, #an-panel, #h-panel) .tp-body.radar .tp-main { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; align-items: center; }
+.aa-sel { font-size: 14px; }
+.aa-sel-btn { display: none; }
+.aa-sel-pop { display: flex; flex-direction: column; height: 384px; border: 1px solid #d9d9d9; border-radius: 8px; overflow: hidden; background: #fff; }
+.aa-sel-head { padding: 8px 10px 0; font-size: var(--f-cap); color: #737373; }
+.aa-sel-head b { display: block; color: #000; font-size: 14px; font-weight: 400; }
+.aa-sel-search { position: relative; padding: 8px; border-bottom: 1px solid #e5e5e5; flex-shrink: 0; }
+.aa-sel-search svg { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: #000; pointer-events: none; }
+.aa-sel-search input { width: 100%; height: 32px; border: 0; border-radius: 4px; background: #f1f2f4; font: inherit; font-size: var(--f-cap); padding: 8px 8px 8px 32px; color: #000; }
+.aa-sel-search input::placeholder { color: #000; }
+.aa-sel-list { flex: 1; min-height: 0; overflow-y: auto; padding: 8px; }
+.aa-sel-g, .aa-sel-i { display: flex; align-items: baseline; gap: 8px; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-size: 14px; line-height: 1.35; }
+.aa-sel-g { font-weight: 400; margin-top: 4px; }
+.aa-sel-g em { font-style: normal; font-weight: 400; color: #737373; font-size: var(--f-cap); margin-left: auto; }
+.aa-sel-i { position: relative; padding-left: 26px; color: #404040; }
+.aa-sel-i::before { content: ''; position: absolute; left: 16px; top: 0; bottom: 0; width: 1px; background: #f5f5f5; }
+.aa-sel-g:hover, .aa-sel-i:hover, .aa-sel-i:focus-visible { background: #f5f5f5; outline: none; }
+.aa-sel-g img, .aa-sel-i img { width: 16px; height: 16px; object-fit: contain; align-self: flex-start; margin-top: 2px; flex-shrink: 0; }
+.aa-sel-i span, .aa-sel-g span { flex: 1; min-width: 0; }
+.aa-sel-g i, .aa-sel-i i { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; align-self: center; margin-left: auto; }
+.aa-sel-g em + i { margin-left: 8px; }
+.aa-sel-empty { padding: 12px 0; text-align: center; font-size: 14px; color: #737373; }
+.aa-sel-foot { flex-shrink: 0; border-top: 1px solid #e5e5e5; padding: 8px; display: flex; flex-direction: column; gap: 4px; }
+.aa-sel-foot div { display: flex; gap: 4px; }
+.aa-sel-foot button { flex: 1; height: 32px; font: inherit; font-size: 14px; border: 1px solid #e5e5e5; border-radius: 6px; background: #fff; color: #000; cursor: pointer; }
+.aa-sel-foot button:hover { border-color: #404040; }
+@media (max-width: 760px) {
+  :is(#t-panel, #an-panel, #h-panel) .tp-body, :is(#t-panel, #an-panel, #h-panel) .tp-body.radar, :is(#t-panel, #an-panel, #h-panel) .tp-body.radar .tp-main { grid-template-columns: 1fr; }
+  .aa-sel-btn { display: flex; width: 100%; height: 36px; align-items: center; justify-content: space-between; font: inherit; font-size: 14px; border: 1px solid #d9d9d9; border-radius: 8px; background: #fff; padding: 0 12px; cursor: pointer; }
+  .aa-sel-pop { display: none; height: 360px; margin-top: 6px; }
+  .aa-sel.open .aa-sel-pop { display: flex; }
+}
+
+/* axis selectors of the panel chart: y = vertical toggle left of the plot (replaces the y-axis title), x = under the plot */
+.tp-plot { display: flex; align-items: stretch; gap: 4px; }
+.tp-plot .chart { flex: 1; min-width: 0; }
+.aa-yax { display: flex; align-items: center; }
+.aa-tgv { flex-direction: column; flex-wrap: nowrap; }
+.aa-tgv button { height: 28px; padding: 0 8px; text-align: left; }
+.aa-xax { display: flex; justify-content: center; margin-top: 2px; }
+.aa-xax .aa-tg button { height: 28px; }
+@media (max-width: 760px) {
+  .tp-plot { flex-direction: column; }
+  .aa-yax { order: -1; padding-top: 0 !important; padding-bottom: 0 !important; }
+  .aa-tgv { flex-direction: row; flex-wrap: wrap; }
+}
+
+/* ---------------------------------------------------------------------------------------------------------------------------
+   Selected / emphasised state, page-wide (user 2026-11-24): one style for every selected item. Accent text, accent border /
+   underline / indicator, accent tint where a fill is needed. Data colours (provider colours on points and lines) are not UI state. */
+:root { --accent-tint: var(--tint); }
+.on, .sel, [aria-pressed="true"], [aria-selected="true"] { color: var(--accent); }
+.seg button.on, .chip.on, .aa-tg button.on, .aa-chips button.on, .sel, [aria-pressed="true"] {
+  color: var(--accent); background: var(--accent-tint); border-color: var(--accent); font-weight: 700; }
+.aa-tabs button.on { color: var(--accent); border-bottom-color: var(--accent); background: none; }
+.aa-sel-i.on { color: var(--accent); font-weight: 400; }
+.aa-sel-i.on i, .aa-sel-g i.all { background: var(--accent); }
+.aa-sel-g i.some { background: var(--accent-tint); outline: 1px solid var(--accent); outline-offset: -1px; }
+.aa-sel-g:hover, .aa-sel-i:hover, .aa-sel-i:focus-visible { background: var(--accent-tint); }
+th.sorted, th.sorted::after { color: var(--accent); }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); }
+.thumbs img.on { border-color: var(--accent); }
+.aspect:has(details[open]) { border-color: var(--accent); }
+.aspect details[open] summary { color: var(--accent); }
+
+/* Exception to the selected-state rule (user 2026-11-24): the teaser panel's selection list keeps AA's original selector look.
+   Selected rows black, medium weight, AA's purple dot; group dots purple (all) / grey (some); row hover light grey. */
+.aa-sel .aa-sel-i.on { color: #000; font-weight: 400; }
+.aa-sel .aa-sel-i.on i, .aa-sel .aa-sel-g i.all { background: #7f4bf3; }
+.aa-sel .aa-sel-g i.some { background: #d4d4d4; outline: none; }
+.aa-sel .aa-sel-g:hover, .aa-sel .aa-sel-i:hover, .aa-sel .aa-sel-i:focus-visible { background: #f5f5f5; }
+
+/* Cost | Radar as a small sub-control inline after the active view tab (user 2026-11-24) */
+.aa-tabs { align-items: center; row-gap: 4px; }
+.aa-tabs .aa-tab-sub { display: inline-flex; flex-wrap: nowrap; gap: 2px; margin: 0 16px 0 -12px; align-self: center; }
+.aa-tabs .aa-tab-sub button { height: 24px; padding: 0 8px; font-size: var(--f-cap); font-weight: 400; border: 1px solid #e5e5e5; border-radius: 4px; margin: 0; background: #fff; color: #404040; }
+.aa-tabs .aa-tab-sub button.on { color: var(--accent); background: var(--accent-tint); border-color: var(--accent); font-weight: 700; }
+@media (max-width: 760px) { .aa-tabs .aa-tab-sub { margin: 0 8px 0 -6px; } }
+.aa-tabgrp { display: inline-flex; align-items: center; flex-wrap: nowrap; }   /* a tab and its sub-control wrap together */
+
+/* Cost | Radar as second-level text tabs after the active view tab (user 2026-11-24): one step smaller, grey when inactive,
+   active = blue text with a 1 px underline (main tabs: 2 px), a light "›" before them, no boxes or fills. */
+.aa-tabgrp { align-items: baseline; }
+.aa-tabs .aa-tab-sub { display: inline-flex; align-items: baseline; gap: 0; margin: 0 16px 0 -16px; }
+.aa-tabs .aa-tab-sub::before { content: '›'; color: #b4b4b4; font-size: 14px; margin-right: 4px; }
+.aa-tabs .aa-tab-sub button, .aa-tabs .aa-tab-sub button.on { height: auto; font-size: var(--f-cap); font-weight: 400; color: #737373; background: none;
+  border: 0; border-bottom: 1px solid transparent; border-radius: 0; padding: 8px 6px; margin: 0 0 -1px; }
+.aa-tabs .aa-tab-sub button:hover { color: #000; }
+.aa-tabs .aa-tab-sub button.on { color: var(--accent); border-bottom-color: var(--accent); }
+@media (max-width: 760px) { .aa-tabs .aa-tab-sub { margin: 0 8px 0 -8px; } }
+/* underline alignment fix (user 2026-11-24): every tab and sub-tab sits on the bottom border of the tab row, so the 2 px and
+   1 px underlines end on the same line; the sub-tabs get 1 px more bottom padding to make up for the thinner underline. */
+.aa-tabs, .aa-tabgrp { align-items: flex-end; }
+.aa-tabs .aa-tab-sub { align-items: flex-end; align-self: stretch; }
+.aa-tabs .aa-tab-sub::before { padding-bottom: 10px; line-height: 1.5; }
+.aa-tabs .aa-tab-sub button, .aa-tabs .aa-tab-sub button.on { padding: 8px 6px 9px; line-height: 1.5; }
+.aa-tabs > button, .aa-tabgrp > button { line-height: 1.5; }
+/* underline = text width only, 2 px for tabs and sub-tabs alike (user 2026-11-24): horizontal spacing moves from padding to margin */
+.aa-tabs > button, .aa-tabgrp > button { padding: 8px 0; margin: 0 24px -1px; border-bottom-width: 2px; }
+.aa-tabs > button:first-child, .aa-tabs > .aa-tabgrp:first-child > button { margin-left: 0; }
+.aa-tabs .aa-tab-sub { margin: 0 24px 0 -12px; }
+.aa-tabs .aa-tab-sub button, .aa-tabs .aa-tab-sub button.on { padding: 8px 0; margin: 0 6px -1px; border-bottom-width: 2px; }
+@media (max-width: 760px) { .aa-tabs > button, .aa-tabgrp > button { margin: 0 14px -1px; } .aa-tabs .aa-tab-sub { margin: 0 14px 0 -6px; } }
+/* even spacing in the tab row (user 2026-11-24): one 20 px gap after every tab group, no extra space between the two views */
+.aa-tabs > button, .aa-tabgrp > button { margin: 0 0 -1px 0; }
+.aa-tabgrp, .aa-tabs > button { margin-right: 20px; }
+.aa-tabs .aa-tab-sub { margin: 0 0 0 10px; }
+.aa-tabs .aa-tab-sub::before { margin-right: 0; }
+.aa-tabs .aa-tab-sub button, .aa-tabs .aa-tab-sub button.on { margin: 0 0 -1px 10px; }
+@media (max-width: 760px) { .aa-tabs > button, .aa-tabgrp > button { margin: 0 0 -1px 0; } .aa-tabgrp, .aa-tabs > button { margin-right: 16px; } .aa-tabs .aa-tab-sub { margin: 0 0 0 8px; } }
+/* selected text is bold too (user 2026-11-24): tabs, sub-tabs, sorted headers, open aspect cards (toggles/chips were already 700).
+   The selection list keeps AA's medium weight (exception above). */
+.aa-tabs button.on, .aa-tabs .aa-tab-sub button.on, th.sorted, .aspect details[open] summary { font-weight: 700; }
+/* card title = section-heading size var(--f-h) 28 / 22 px (user 2026-11-24) */
+/* card title + subtitle removed; the setting note sits at the right end of the tab row (user 2026-11-24) */
+.aa-head { display: none; }
+.aa-tabs .aa-tabnote { margin-left: auto; padding-bottom: 9px; font-size: var(--f-cap); color: var(--muted); }
+/* selection list fills the card body from the tab row to the bottom (user 2026-11-24): the row height follows the chart column,
+   the list is laid over its grid cell and scrolls inside */
+@media (min-width: 761px) {
+  :is(#t-panel, #an-panel, #h-panel) .tp-body, :is(#t-panel, #an-panel, #h-panel) .tp-body.radar { align-items: stretch; }
+  :is(#t-panel, #an-panel, #h-panel) .aa-sel { position: relative; min-height: 384px; }
+  :is(#t-panel, #an-panel, #h-panel) .aa-sel-pop { position: absolute; inset: 0; height: auto; }
+}
+
+/* panel legend on one line (user 2026-11-24): Pareto line, then providers (Base models) or categories (Harnesses); wraps on phones only */
+.aa-legend-row { display: flex; flex-wrap: nowrap; align-items: center; gap: 14px; font-size: var(--f-cap); white-space: nowrap; }
+.aa-legend-row .aa-li2 { padding: 2px 0; }
+@media (max-width: 760px) { .aa-legend-row { flex-wrap: wrap; gap: 4px 12px; white-space: normal; } }
+
+/* Base models list: thinking levels as a second line of small text items; selected = underlined (user 2026-11-24) */
+.aa-sel .aa-sel-m { align-items: flex-start; }
+.aa-sel .aa-sel-m > span { display: flex; flex-direction: column; }
+.aa-lv { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 4px; font-size: var(--f-cap); color: var(--muted); font-weight: 400; margin-top: 1px; }
+.aa-lv span { color: var(--line2); }
+.aa-lvb { font: inherit; font-size: var(--f-cap); color: var(--muted); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: none; }
+.aa-lvb.on { color: var(--muted); background: none; border: 0; font-weight: 400; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: currentColor; }
+.aa-lvb:hover { color: #000; }
+.aa-sel .aa-sel-m > i { margin-top: 6px; align-self: flex-start; }
+
+/* selection list indicators in the accent (user 2026-11-24), both lists; text, weight and grey hover stay AA's */
+.aa-sel .aa-sel-i i, .aa-sel .aa-sel-g i { background: transparent; outline: none; }
+.aa-sel .aa-sel-i i.all, .aa-sel .aa-sel-g i.all { background: var(--accent); }
+.aa-sel .aa-sel-i i.some, .aa-sel .aa-sel-g i.some { background: var(--tint); outline: 1px solid var(--accent); outline-offset: -1px; }
+.aa-sel .aa-lvb.on { text-decoration-color: var(--accent); }
+
+/* thinking levels: a trailing dot per level instead of the underline (user 2026-11-24); blue = selected, small grey = not */
+.aa-lv { gap: 0 8px; }
+.aa-lvb, .aa-lvb.on, .aa-sel .aa-lvb.on { display: inline-flex; align-items: center; gap: 4px; text-decoration: none; }
+.aa-lvd { display: inline-block; width: 4px; height: 4px; border-radius: 50%; background: var(--line2); flex-shrink: 0; }
+.aa-lvb.on .aa-lvd { width: 6px; height: 6px; background: var(--accent); }
+/* all selection-list dots in the blue family (user 2026-11-24): selected = accent, unselected level dot = accent tint; any
+   selected row (incl. single-setup harness rows) gets the accent dot, overriding the old AA purple */
+.aa-sel .aa-sel-i.on > i:not(.some) { background: var(--accent); }
+.aa-sel .aa-lvd { background: var(--tint); }
+.aa-sel .aa-lvb.on .aa-lvd { background: var(--accent); }
+/* fix (user 2026-11-24): the level dots are <i> inside the row, so the row-dot rules (8 px, AA purple) hit them too; pin them here */
+.aa-sel .aa-sel-i .aa-lvd, .aa-sel .aa-sel-i.on .aa-lvd { width: 4px; height: 4px; margin: 0; align-self: center; outline: none; background: var(--tint); }
+.aa-sel .aa-sel-i .aa-lvb.on .aa-lvd, .aa-sel .aa-sel-i.on .aa-lvb.on .aa-lvd { width: 6px; height: 6px; background: var(--accent); }
+/* cost and radar panels share one height, a bit taller than the old cost view (user 2026-11-24): plot 440 px, radar 440 px */
+@media (min-width: 761px) {
+  :is(#t-panel, #an-panel, #h-panel) .tp-body, :is(#t-panel, #an-panel, #h-panel) .tp-body.radar { height: 540px; }
+  :is(#t-panel, #an-panel, #h-panel) .tp-body > .tp-main { min-height: 0; overflow: hidden; }
+  :is(#t-panel, #an-panel, #h-panel) .tp-body.radar :is(#tp-legend, #h-legend) { max-height: 100%; overflow-y: auto; }  /* a long radar legend scrolls inside its column */
+  :is(#t-panel, #an-panel, #h-panel) .tp-body.radar .tp-main { align-content: center; }
+}
+/* radar panel (user 2026-11-24): the radar takes its own width, the legend the rest; the radar column fills the body height */
+@media (min-width: 761px) {
+  :is(#t-panel, #an-panel, #h-panel) .tp-body.radar .tp-main { grid-template-columns: max-content minmax(0, 1fr); align-items: stretch; align-content: stretch; }
+  :is(#t-panel, #an-panel, #h-panel) .tp-body.radar .tp-main > :is(#tp-key, #h-key):empty, :is(#t-panel, #an-panel, #h-panel) .tp-body.radar .tp-main > :is(#tp-chips, #h-chips):empty { display: none; }
+  :is(#t-panel, #an-panel, #h-panel) .tp-body.radar :is(#tp-legend, #h-legend) { align-self: center; }
+}
+/* radar legend rows touch each other, so the hover area has no gaps (user 2026-11-24) */
+:is(#t-panel, #an-panel, #h-panel) .aa-li { margin: 0; padding: 5px 0; }
+/* caption under the teaser strip (user 2026-11-24) */
+.teaser .teaser-cap { margin: 8px 0 24px; font-size: var(--f-body); color: var(--text); text-align: left; font-weight: 400; }
+.teaser .teaser-cap b { font-weight: 700; }
+/* the page uses only Roboto 400 and 700 (user 2026-11-24) */
+
+/* teaser panel transitions (user 2026-11-24): the old view fades out in an absolutely positioned layer over the new one */
+:is(#t-panel, #an-panel, #h-panel) .tp-body { position: relative; }
+:is(#t-panel, #an-panel, #h-panel) .tp-ghost { box-sizing: border-box; }
+.aa-tabs .tp-sub-ghost { display: inline-flex; white-space: nowrap; }
+.aa-tabs .aa-tab-sub { white-space: nowrap; }
+
+/* Title wordmark (logo 4b v5, user 2026-11-24): a deliberate one-off exception to the four-size type scale. The wordmark is set
+   at twice the title size, 96 px desktop / 80 px at <= 768 px: its cap height equals Roboto Bold at that size. The SVG view box
+   is 2000 font units tall (0.977 em) and 16758 wide, so 96 px -> 93.75 x 785.5 px, 80 px -> 78.1 x 654.6 px. Nothing else on the
+   page uses this size. On phones it scales down to the container width (max-width), keeping its aspect ratio. */
+header h1 .wordmark { display: block; margin: 0 auto 8px; width: 785.5px; height: auto; max-width: 100%; aspect-ratio: 16758 / 2080; }  /* v8d file is 2080 tall (raised ring); same width = same letter size */
+@media (max-width: 768px) { header h1 .wordmark { width: 654.6px; } }
+/* abstract without the white card; abstract and video limited to 960 px, centred (user 2026-11-24) */
+#abstract, #video { max-width: 960px; margin-left: auto; margin-right: auto; }
+.abstract-text p + p { margin-top: 12px; }
+.abstract-text p { text-align: justify; hyphens: manual; }  /* justified abstract, no auto hyphenation (user 2026-11-24) */
+
+/* Task and evaluation: one switchable view (user 2026-11-24). Tabs reuse the teaser panel's tab style; one looping video at a
+   time in a fixed-ratio stage (all loops share the 3840 x 1990 crop), cross-fading 0.25 s; text of the selected tab below. */
+.ev-panel { padding: 0 16px 16px; }
+.ev-tabs { margin: 0 0 12px; overflow: visible; flex-wrap: wrap; }   /* no scrolling tab row; the tabs fit, and wrap on phones */
+.ev-tabs button { white-space: nowrap; padding-left: 16px; padding-right: 16px; }
+.ev-tabs .ev-sep { align-self: stretch; width: 1px; background: #ccc; margin: 6px 4px 8px; flex: 0 0 1px; }   /* Task | the metric tabs */
+.ev-stage { position: relative; width: 100%; aspect-ratio: 3840 / 1990; background: var(--bg); border-radius: var(--r); overflow: hidden; }
+.ev-stage video, .ev-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.25s ease-in-out; }
+.ev-stage video.on, .ev-stage img.on { opacity: 1; }
+.ev-stage .ev-contain { object-fit: contain; }
+.ev-text { margin-top: 12px; }
+.ev-text .def { font-size: var(--f-cap); color: var(--muted); }
+.ev-text details { margin-top: 6px; font-size: var(--f-cap); }
+.ev-text summary { cursor: pointer; color: var(--accent); font-weight: 700; list-style: none; }
+.ev-text summary::-webkit-details-marker { display: none; }
+.ev-text summary::before { content: '+ '; }
+.ev-text details[open] summary::before { content: '– '; }
+.ev-text details p { margin-top: 6px; color: var(--text); }
+@media (max-width: 760px) { .ev-tabs button { padding: 8px 10px; } .ev-tabs .ev-sep { margin: 6px 2px 8px; } }
+.ev-text .ev-task { font-size: var(--f-body); color: var(--text); }  /* Task tab text (user 2026-11-24) */
+
+/* caption under the teaser results panel (user 2026-11-24): the strip caption's style with a small top margin */
+.teaser .teaser-cap.tp-cap { margin: 10px 0 0; }
+/* UI names in captions as code (user 2026-11-24): Roboto Mono would be a third family, so a monospace stack on a tint chip */
+/* code style for UI and component names in all prose: leads, captions, figure captions (user 2026-11-24) */
+:is(p, figcaption, li) code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; background: var(--tint); color: var(--accent); padding: 1px 5px; border-radius: 4px; }
+/* no grey ground behind the stage (the Overview figure is letterboxed on the white card) (user 2026-11-24) */
+.ev-stage { background: transparent; }
+.ev-stage { transition: aspect-ratio 0.25s ease-in-out; }
+.ev-stage.ov { aspect-ratio: 2400 / 1025; }   /* Overview figure, no letterbox (user 2026-11-24) */
+
+
+/* density chart legend (user 2026-11-24): same key style as the AA panel legend */
+#d-lines .d-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; justify-content: center; margin: 4px 0 8px; font-size: var(--f-cap); }
+
+/* note of a panel without tabs (agentic-section scatter): right-aligned above the legend, no bar (user 2026-11-24) */
+.aa-keynote { text-align: right; font-size: var(--f-cap); color: var(--muted); margin: -4px 0 2px; }
+.an-cap { margin: 10px 0 0; }  /* conclusions under the agentic-section charts (user 2026-11-24) */
+/* density card: title, Geometry/Visual fidelity toggle and "8 scenes" on one row (user 2026-11-24) */
+.den-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; }
+.den-head h3 { margin: 0; }
+
+/* harness-study radar: the note at the top of the legend column (user 2026-11-24) */
+.tp-body.radar [id$="-legend"] > .aa-keynote { text-align: left; margin: 0 0 6px; }
+/* other settings: one row of five small radars; phones wrap 2-3 per row (user 2026-11-24) */
+.os-legend { display: inline-flex; gap: 16px; flex-wrap: wrap; font-size: var(--f-cap); }
+.os-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin-top: 8px; }
+.os-tile { text-align: center; min-width: 0; }
+.os-tile .os-h { font-size: var(--f-cap); font-weight: 700; color: #000; }
+.os-tile .os-s { font-size: var(--f-cap); color: var(--muted); }
+.os-tile svg { width: 100%; height: auto; display: block; margin: 0 auto; }
+.os-tile .os-ov { font-size: var(--f-cap); color: #404040; }
+.os-tile .os-ov b { font-weight: 700; }
+@media (max-width: 760px) { .os-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); } }
+
+/* Benchmark setup = the paper's overview figure on the page background + its caption, content width (user 2026-11-24) */
+.ov-fig { margin: 0; }   /* full content width: at 960 px the smallest figure labels are ~9 px (user 2026-11-24: whichever is readable) */
+.ov-fig img { display: block; width: 100%; height: auto; background: transparent; }
+.ov-fig .ov-cap { margin: 10px 0 0; font-size: var(--f-body); color: var(--text); text-align: justify; hyphens: manual; }
+.ov-fig .ov-cap b { font-weight: 700; }
+.tp-title { margin: 32px 0 16px; }  /* "Benchmark results" above the results panel (user 2026-11-24) */
+.vid-wrap iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: var(--r); }  /* YouTube embed (user 2026-11-24) */
+
+/* gallery: compare-with dropdown (user 2026-11-24: 9 options per scene) */
+.g-select { font: inherit; font-size: var(--f-cap); color: var(--text); background: var(--card); border: 1px solid var(--line2); border-radius: var(--r); padding: 4px 28px 4px 10px; height: 32px; cursor: pointer; }
+.g-select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* gallery layout (user 2026-11-24): row 1 scene + 3D|2D centred, row 2 left / right pickers at the two ends, views centred */
+.gal-row.gal-c { justify-content: center; }
+.gal-row.gal-lr { justify-content: space-between; flex-wrap: nowrap; gap: 12px; }
+.gal-row.gal-lr .g-select { min-width: 0; max-width: 48%; }
+#gallery .thumbs { justify-content: center; }
+#gallery .g-cap { margin-top: 8px; text-align: center; }
+#gallery .viewer { aspect-ratio: 3 / 2; }   /* replaced by the held-out photos' own ratio once known (gallery.js fitBox) */
+/* one footer slot for the 2D view thumbnails and the 3D hint, as tall as the thumbnail row, so 3D / 2D keep the panel height */
+/* in-viewport labels are the method pickers (user 2026-11-24): a native select styled as the label, with a small caret */
+#gallery .vlabel.vpick { pointer-events: auto; padding: 0; z-index: 3; }
+#gallery .vpick select { appearance: none; -webkit-appearance: none; font: inherit; font-size: var(--f-cap); color: var(--text); background: transparent
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23444746' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 8px center;
+  border: 0; padding: 2px 24px 2px 8px; cursor: pointer; max-width: min(42vw, 320px); text-overflow: ellipsis; }
+#gallery .vpick select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-radius: var(--r); }
+#gallery .vpick:hover { border-color: var(--accent); }
+
+/* Leaderboard table (user 2026-11-24), after 4dcodebench.com's .lb table: page tokens, accent for the best value per column */
+.lbt-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+.lbt-f { font: inherit; font-size: var(--f-cap); height: 30px; padding: 0 12px; border: 1px solid var(--line2); border-radius: var(--r); background: var(--card); color: var(--text); cursor: pointer; }
+.lbt-n { margin-left: auto; font-size: var(--f-cap); color: var(--muted); }
+.lbt-wrap { overflow-x: auto; }
+.lbt { width: 100%; border-collapse: collapse; font-size: var(--f-cap); font-variant-numeric: tabular-nums; }
+.lbt th, .lbt td { padding: 5px 10px; text-align: right; white-space: nowrap; line-height: 1.3; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.lbt thead th { position: sticky; top: 0; background: var(--card); z-index: 2; font-weight: 700; color: var(--muted); border-bottom: 1px solid var(--text); }
+.lbt th.sortable { cursor: pointer; user-select: none; }
+.lbt th.sortable:hover, .lbt th[aria-sort] { color: var(--text); }
+.lbt th .arr { opacity: 0; margin-left: 3px; }
+.lbt th[aria-sort] .arr { opacity: 1; color: var(--accent); }
+.lbt .c-rank { text-align: center; width: 3em; color: var(--muted); }
+.lbt .medal { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; font-weight: 700; font-size: 12px; color: #fff; }
+.lbt .medal.m1 { background: #c9992a; } .lbt .medal.m2 { background: #8d939b; } .lbt .medal.m3 { background: #a9702f; }
+.lbt .c-model { text-align: left; position: sticky; left: 0; background: var(--card); z-index: 1; }
+.lbt thead .c-model { z-index: 3; }
+.lbt tr.r1 .c-model, .lbt tr.r2 .c-model, .lbt tr.r3 .c-model { font-weight: 700; }
+.lbt .mname { display: flex; align-items: center; gap: 8px; }
+.lbt .mname img { width: 16px; height: 16px; object-fit: contain; flex: 0 0 auto; }
+.lbt .eff { color: var(--muted); font-weight: 400; }
+.lbt-new { font-size: 11px; font-weight: 400; color: var(--accent); border: 1px solid var(--accent); border-radius: 4px; padding: 0 4px; line-height: 1.4; }
+.lbt tbody tr:hover td { background: var(--tint); }
+.lbt .dash { color: var(--muted); }
+.lbt .sep { border-left: 1px solid var(--line); }
+.lbt .barcell { position: relative; }
+.lbt .barcell .fill { position: absolute; right: 10px; bottom: 4px; height: 2px; background: var(--accent); opacity: .35; border-radius: 1px; }
+.lbt td.strong { font-weight: 400; }  /* Overall column not bold; only its best value is (user 2026-11-24) */
+.lbt td.strong.best { font-weight: 700; }
+.lbt td.best { color: var(--accent); font-weight: 700; }
+.lbt-note { margin-top: 10px; font-size: var(--f-cap); }
+.lbt-note summary { cursor: pointer; color: var(--muted); }
+.lbt-note ul { margin: 6px 0 0; padding-left: 18px; }
+.lbt-f[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); background: var(--tint); }   /* page selected rule */
+.lbt td.best { color: inherit; }  /* paper style: best in bold, colour comes from the cell shading (user 2026-11-24) */
+.inl-logo { height: 1em; width: auto; display: inline-block; vertical-align: -0.14em; margin-right: 0.25em; }  /* logos inline in prose (user 2026-11-24) */
+
+/* header Arena button: the compass-A icon in its own blue, not greyed with the rest of the soon button (user 2026-11-24) */
+.btn .btn-ico { width: 16px; height: 16px; display: block; flex: 0 0 auto; fill: currentColor; }
+.btn.arena:not(.soon) .btn-ico { color: var(--accent); }   /* the compass-A in blue once the Arena is live */
+
+/* buttons (user 2026-11-24; header row + BibTeX copy): no black fill; live = card + line border + black text and icon; soon = grey text and icon,
+   "(coming soon)" in the label; the row wraps, with a smaller gap */
+.btn, .buttons .btn { background: var(--card); color: var(--text); border: 1px solid var(--line); font-weight: 700; padding: 0 14px; }
+.btn:hover, .buttons .btn:hover { background: var(--card); border-color: var(--accent); color: var(--accent); }
+.btn.soon, .btn.soon:hover { color: var(--muted); border-color: var(--line); font-weight: 400; cursor: default; }
+.buttons > * { margin: 5px 3px; }
+
+/* conclusion titles of the validity panels: weight 400, same size (user 2026-11-24) */
+h3.concl { font-weight: 400; }
+
+/* Controlled edits (user 2026-11-24): the real and synthetic tables were sized by their content (auto table layout), so their
+   columns differed; fixed layout with 4 equal columns lines them up */
+#mt-table table.delta { table-layout: fixed; width: 100%; }
+#mt-table table.delta th, #mt-table table.delta td { width: 25%; }
+
+
+/* validity panels: both cards stretch to the row height; the judgments chart is sized so the contents end together */
+#validity .two { align-items: stretch; }
+
+/* section jump nav (user 2026-11-24), after 4dcodebench.com's .pnav: dots on a thin track with short labels, caption size, muted;
+   the current section in the accent blue. Placed by app.js sideNav() just left of the content column; hidden (display none) when
+   it does not fit beside the column, so it never overlaps the content. */
+.snav { position: fixed; z-index: 30; top: 50%; transform: translateY(-50%); display: none; flex-direction: column; --row: 30px; --dot: 7px; }
+.snav.show { display: flex; }
+.snav-track { position: absolute; left: calc(var(--dot) / 2 - 1px); top: calc(var(--row) / 2); bottom: calc(var(--row) / 2); width: 2px; border-radius: 1px; background: var(--line); }
+.snav a { position: relative; display: flex; align-items: center; gap: 10px; height: var(--row); color: var(--muted); text-decoration: none; font-size: var(--f-cap); white-space: nowrap; }
+.snav b { position: relative; flex: none; width: var(--dot); height: var(--dot); border-radius: 50%; background: var(--bg); box-shadow: inset 0 0 0 1.5px var(--line2); transition: transform .25s ease, background .25s ease, box-shadow .25s ease; }
+.snav a:hover { color: var(--text); text-decoration: none; }
+.snav a:hover b { transform: scale(1.35); }
+.snav a.on { color: var(--accent); }
+.snav a.on b { background: var(--accent); box-shadow: none; transform: scale(1.45); }
+.snav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+/* side nav (user 2026-11-24): labels on the left of the dots, right-aligned; the dot track on the nav's right side, next to the column */
+.snav a { flex-direction: row-reverse; justify-content: flex-start; }
+.snav-track { left: auto; right: calc(var(--dot) / 2 - 1px); }
+.snav a span { text-align: right; }
+
+/* Text colours (user 2026-11-24, reviewer: fewer font colours): all text in three colours only, checked on the rendered page.
+   black #000: body, headings, numbers, chart labels, table values; grey var(--muted) #444746: every secondary text (ticks, axis
+   captions, notes, counts, tab labels, list rows, nav entries; axis ticks / titles, tooltips: black); blue var(--accent): only selected / active states, links and
+   the code-style names. Data colours on marks are not text and stay. */
+.stats b { color: var(--accent); }   /* stat-line numbers blue again (user 2026-11-24); their labels grey */
+.aa-tabs button, .aa-tabs .aa-tab-sub button, .aa-tg button, .aa-tabs .aa-tab-sub::before { color: var(--muted); }
+/* black (user 2026-11-24): stat labels, tab-row notes, the whole selection list (subtitle, header, group counts, rows, thinking
+   levels, search placeholder; the selected blue dots / underlines and selected rows stay), strip second lines, radar scene notes,
+   the density card's scene count, leaderboard header cells / ranks / thinking levels / empty cells / sort arrows / reference group
+   row, and the Controlled edits table headers */
+.stats div, .aa-tabs .aa-tabnote, .aa-keynote, .aa-sub, .aa-sel, .aa-sel-head, .aa-sel-g, .aa-sel-g em, .aa-sel-i, .aa-sel-empty, .aa-sel .aa-lvb, .aa-sel .aa-lvb.on,
+.strip-labels .l2, .os-tile .os-s, .den-head > .cap, #lbt thead th, #lbt .c-rank, #lbt .eff, #lbt .dash, #lbt th .arr, #lbt th[aria-sort] .arr, #lbt tr.lbt-group td,
+#lbt tr.lbt-ref .c-rank, #mt-table table.delta th { color: #000; }
+.aa-sel input::placeholder { color: #000; opacity: 1; }
+.aa-sel-i.on, .aa-sel .aa-sel-i.on { color: var(--accent); }
+/* black: tooltip text (all of it), the Overall values under the other-settings radars (user 2026-11-24) */
+.aa-tt, .aa-tt .h, .aa-tt .row, .aa-tt .row b, .aa-tt .f, .aa-tt > span, .aa-tt .d, .os-tile .os-ov, .os-tile .os-ov b { color: #000; }
+/* blue: the leaderboard "new" tag, text and border (user 2026-11-24) */
+.lbt-new { color: var(--accent); border-color: var(--accent); }
+#mt-table > p.cap { color: #000; }   /* Controlled edits: the Source / Unedited scores lines black (user 2026-11-24) */
+.aa-tabs button.on, .aa-tabs .aa-tab-sub button.on, .aa-tg button.on, .aa-sel-i.on { color: var(--accent); }
+svg text.aa-tick, .aa-svg text.aa-tick, svg text.aa-axis, .aa-svg text.aa-axis, .chart svg text { fill: #000; }   /* axis ticks and titles: black (user 2026-11-24) */
+.aa-svg text.aa-lbl, .aa-svg text.aa-ref, svg text.rho-lbl, .chart svg text.rho-lbl, #d-lines svg text[fill], #lbt td { fill: #000; }
+.lbt td.best { color: #000; }
+
+/* leaderboard: non-agentic reference block under the ranked rows (user 2026-11-24) */
+.lbt tr.lbt-group td { text-align: left; font-weight: 700; color: var(--muted); padding-top: 14px; border-bottom: 1px solid var(--text); background: var(--card); }
+.lbt tr.lbt-ref .c-rank { color: var(--muted); }
+/* side nav on the right of the content column (user 2026-11-24): dots next to the column, labels to their right, left-aligned */
+.snav.right a { flex-direction: row; }
+.snav.right .snav-track { right: auto; left: calc(var(--dot) / 2 - 1px); }
+.snav.right a span { text-align: left; }
+/* selection list: selected rows keep black text; only the dots are blue (user 2026-11-25) */
+.aa-sel .aa-sel-i.on, .aa-sel .aa-sel-i.on span { color: #000; }
+
+/* ---------------------------------------------------------------------------------------------------------------------------
+   One selected style per kind, page-wide (user 2026-12-07; replaces the dots / bold / blue text / tint of the rules above):
+   tabs and sub-tabs = blue underline only (everything else keeps its earlier look, user 2026-12-07); buttons (toggle groups, segmented controls, chips, filters) = blue fill only. */
+:root { --sel-ul: 2px; }
+.aa-tabs button.on, .aa-tabs .aa-tab-sub button.on {
+  color: inherit !important; font-weight: inherit !important; background: none !important; }
+.aa-tabs button, .aa-tabs button.on, .aa-tabs .aa-tab-sub button, .aa-tabs .aa-tab-sub button.on { border-bottom-color: transparent !important; }
+.aa-tabs button.on, .aa-tabs .aa-tab-sub button.on {
+  text-decoration: underline !important; text-decoration-color: var(--accent) !important; text-decoration-thickness: var(--sel-ul) !important;
+  text-underline-offset: 4px !important; }
+.seg button.on, .chip.on, .aa-tg button.on, .aa-chips button.on, .lbt-f[aria-pressed="true"], button[aria-pressed="true"]:not(.aa-lvb):not(.aa-sel *) {
+  background: var(--accent) !important; color: #fff !important; border-color: var(--accent) !important; font-weight: inherit !important; text-decoration: none !important; }
+
+/* top navigation (user 2026-12-09): Arena (coming soon) / Paper / Submit; fixed at the top while scrolling (sticky; the tables' sticky
+   headers stick inside their own overflow wrappers, so they do not collide with it). Anchor jumps stop below it (scroll-padding). */
+.topnav { position: sticky; top: 0; z-index: 40; background: var(--card); border-bottom: 1px solid var(--line); }
+html { scroll-padding-top: 64px; }
+.topnav .wrap { display: flex; align-items: center; gap: 16px; min-height: 56px; }
+.topnav .brand { display: inline-flex; align-items: center; gap: 8px; color: var(--text); font-weight: 700; font-size: var(--f-cap); }
+.topnav .brand:hover { text-decoration: none; }
+.topnav .brand img { width: 24px; height: 24px; }
+.topnav nav { margin-left: auto; display: flex; gap: 4px; }
+.topnav .tn { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 18px;
+  font-size: var(--f-cap); font-weight: 700; color: var(--text); }
+.topnav a.tn:hover { text-decoration: none; color: var(--accent); }
+.topnav .tn.on { color: var(--accent); background: var(--tint); }
+.topnav .tn.soon { color: var(--muted); font-weight: 400; cursor: default; }
+.topnav .tn small { font-size: 11px; line-height: 1; padding: 3px 6px; border: 1px solid var(--line); border-radius: 9px; color: var(--muted); }
+@media (max-width: 480px) { .topnav .brand span { display: none; } .topnav .tn { padding: 0 10px; } }
+
+/* submit page */
+.sub-head { text-align: center; padding: 56px 0 8px; }
+.sub-head h1 { font-size: var(--f-title); line-height: 1.25; margin-bottom: 12px; }
+.sub-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 32px; }
+.sub-card { display: flex; flex-direction: column; gap: 12px; }
+.sub-card h2 { margin-bottom: 0; }
+.sub-card .btn { align-self: flex-start; margin-top: auto; }
